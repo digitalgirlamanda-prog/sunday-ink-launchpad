@@ -1,44 +1,43 @@
-import { useState } from "react";
-import { toast } from "sonner";
+import { useRef, useState, type FormEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { NEEDS, BUDGETS, inquirySchema } from "@/lib/inquiry-schema";
+import { submitInquiry } from "@/lib/inquiries.functions";
 import { Reveal, SectionLabel } from "./primitives";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
-
-const NEEDS = [
-  "Website",
-  "Branding",
-  "Website + Brand",
-  "Vacation Rental Direct Booking",
-  "Social",
-  "Not sure",
-];
-
-const BUDGETS = [
-  "Under $1,000",
-  "$1,000 – $1,500",
-  "$1,500 – $2,500",
-  "$2,500 – $5,000",
-  "$5,000+",
-  "Not sure yet",
-];
 
 const fieldClass =
   "w-full border-0 border-b border-paper-line bg-transparent px-0 py-3 text-ink placeholder:text-ink-soft/50 transition-colors duration-500 focus:border-oxblood focus:outline-none";
 
 export function Contact() {
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [reference, setReference] = useState("");
+  const submissionId = useRef<string | null>(null);
+  const sendInquiry = useServerFn(submitInquiry);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending) return;
     const form = e.currentTarget;
-    setSending(true);
     const data = new FormData(form);
-    const body = ["name", "business", "email", "url", "need", "budget", "details"]
-      .map((key) => `${key === "details" ? "Project description" : key}: ${String(data.get(key) ?? "")}`)
-      .join("\n\n");
-    window.location.href = `mailto:Sundayandink@gmail.com?subject=${encodeURIComponent(`New project — ${String(data.get("business") ?? "")}`)}&body=${encodeURIComponent(body)}`;
-    toast.info("Finish sending in your email app.", { description: "Your details stay here if you need to try again." });
-    setSending(false);
+    submissionId.current ??= crypto.randomUUID();
+    const parsed = inquirySchema.safeParse({ ...Object.fromEntries(data), id: submissionId.current });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Please check your details.");
+      return;
+    }
+    setError("");
+    setSending(true);
+    try {
+      const result = await sendInquiry({ data: parsed.data });
+      setReference(result.reference);
+      form.reset();
+    } catch {
+      setError("Your inquiry could not be saved. Your details are still here — please try again, or email Amanda directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -76,7 +75,18 @@ export function Contact() {
         <Reveal delay={120}>
           {/* The brief sheet */}
           <div className="relative">
-            <form
+            {reference ? (
+              <div role="status" className="paper-grain bg-paper p-8 text-ink md:p-12">
+                <p className="text-xs uppercase text-ink-soft">Sunday &amp; Ink — brief received</p>
+                <h3 className="mt-6 font-display text-4xl leading-tight">Your project starts here.</h3>
+                <p className="mt-6 text-sm leading-relaxed text-ink-soft">Your inquiry has been securely saved. Amanda can now review your brief and respond to the email address you provided.</p>
+                <p className="mt-6 border-t border-paper-line pt-4 text-xs text-ink-soft">Reference {reference}</p>
+                <Button variant="signature" size="signature" className="signature-ink mt-8 w-full" onClick={() => { setReference(""); submissionId.current = null; }}>
+                  <span className="signature-label">Send another inquiry</span>
+                  <span className="signature-direction" aria-hidden><ArrowUpRight /></span>
+                </Button>
+              </div>
+            ) : <form
               onSubmit={onSubmit}
               className="paper-grain relative rotate-[-0.5deg] space-y-7 bg-paper p-6 text-ink md:p-10"
               style={{ boxShadow: "var(--shadow-paper)" }}
@@ -84,18 +94,22 @@ export function Contact() {
               <p className="text-[0.55rem] uppercase tracking-[0.34em] text-ink-soft/60">
                 Sunday &amp; Ink — project brief
               </p>
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Leave this empty</label>
+                <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="grid gap-7 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="text-[0.6rem] uppercase tracking-[0.3em] text-oxblood">
                     Name
                   </label>
-                  <input id="name" name="name" required autoComplete="name" className={fieldClass} placeholder="Your name" />
+                  <input id="name" name="name" required maxLength={100} autoComplete="name" className={fieldClass} placeholder="Your name" />
                 </div>
                 <div>
                   <label htmlFor="business" className="text-[0.6rem] uppercase tracking-[0.3em] text-oxblood">
                     Business name
                   </label>
-                  <input id="business" name="business" required className={fieldClass} placeholder="Business name" />
+                  <input id="business" name="business" required maxLength={150} className={fieldClass} placeholder="Business name" />
                 </div>
               </div>
 
@@ -104,13 +118,13 @@ export function Contact() {
                   <label htmlFor="email" className="text-[0.6rem] uppercase tracking-[0.3em] text-oxblood">
                     Email
                   </label>
-                  <input id="email" name="email" type="email" required autoComplete="email" className={fieldClass} placeholder="you@business.com" />
+                  <input id="email" name="email" type="email" required maxLength={255} autoComplete="email" className={fieldClass} placeholder="you@business.com" />
                 </div>
                 <div>
                   <label htmlFor="url" className="text-[0.6rem] uppercase tracking-[0.3em] text-oxblood">
                     Website / social <span className="text-ink-soft/50">(optional)</span>
                   </label>
-                  <input id="url" name="url" className={fieldClass} placeholder="link" />
+                  <input id="url" name="url" maxLength={500} className={fieldClass} placeholder="link" />
                 </div>
               </div>
 
@@ -152,11 +166,13 @@ export function Contact() {
                   name="details"
                   rows={4}
                   required
+                  maxLength={5000}
                   className={`${fieldClass} resize-none`}
                   placeholder="What are you selling, who buys it, and what isn't working right now?"
                 />
               </div>
 
+              {error && <p role="alert" className="text-sm leading-relaxed text-oxblood">{error}</p>}
               <Button
                 variant="signature"
                 size="signature"
@@ -165,11 +181,11 @@ export function Contact() {
                 className="signature-ink w-full"
               >
                 <span aria-hidden className="signature-amp">&amp;</span>
-                <span className="signature-label">{sending ? "Opening email…" : "Make my business unmissable"}</span>
+                <span className="signature-label">{sending ? "Sending your brief…" : "Send my project brief"}</span>
                 <span className="signature-direction" aria-hidden><ArrowUpRight /></span>
               </Button>
-              <p className="text-xs text-ink-soft">Opens your email app with your project brief. No commitment.</p>
-            </form>
+              <p className="text-xs text-ink-soft">Sent directly and securely. No commitment.</p>
+            </form>}
             <span className="stamp absolute -top-3 right-4 text-gold">New project</span>
           </div>
         </Reveal>
