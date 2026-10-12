@@ -79,7 +79,7 @@ export function Hero() {
             </div>
 
             <div className="hero-title-stage relative flex flex-1 items-center justify-center">
-              <h1 className="sr-only">Sunday &amp; Ink — websites impossible to ignore</h1>
+              <h1 className="sr-only">Sunday &amp; Ink — custom websites and branding for businesses</h1>
               <p className="hero-brand-lockup absolute text-center font-display text-[clamp(2.2rem,7vw,6.5rem)] leading-none text-ivory">
                 SUNDAY <span className="italic text-signal">&amp;</span> INK
               </p>
@@ -97,16 +97,17 @@ export function Hero() {
 
             <div className="hero-footer grid items-end gap-5 border-t border-border pt-5 md:grid-cols-[1fr_auto]">
               <div>
-                <p className="max-w-md text-sm leading-relaxed text-dust">
-                  Custom websites and brand direction for businesses with something worth noticing.
+                <p className="hero-practical-offer max-w-lg text-base leading-relaxed text-ivory md:text-xl">
+                  Custom websites &amp; branding for businesses.
                 </p>
+                <p className="mt-2 text-xs leading-relaxed text-dust">Built to stand out. Designed to bring in inquiries. Websites from $999.</p>
                 <p className="mt-2 text-[0.56rem] uppercase tracking-[0.28em] text-dust/60">
                   Act 0{act + 1} / {act === 0 ? "The studio" : act === 1 ? "The premise" : act === 2 ? "The worlds" : "The invitation"}
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <MagneticLink href="#start">Make me unmissable</MagneticLink>
-                <MagneticLink href="#work" variant="ghost">Enter the work</MagneticLink>
+                <MagneticLink href="#start">Start your project</MagneticLink>
+                <a href="#pricing" className="rule-draw self-center py-3 text-sm text-dust">Compare packages ↗</a>
               </div>
             </div>
           </div>

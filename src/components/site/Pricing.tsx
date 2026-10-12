@@ -1,5 +1,5 @@
 import { MagneticLink, Reveal, SectionLabel } from "./primitives";
-import { cn } from "@/lib/utils";
+import { PACKAGES } from "@/lib/pricing-data";
 
 const TIERS = [
   {
@@ -94,59 +94,37 @@ export function Pricing() {
           </h2>
         </Reveal>
 
-        {/* Large creative editions — information stays immediate, presentation stays editorial. */}
-        <div className="mt-14 border-t border-border md:mt-20">
-          {TIERS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 80}>
-              <article
-                className={cn(
-                  "group relative grid min-h-[72svh] content-center gap-x-12 gap-y-10 overflow-hidden border-b border-border py-16 md:min-h-[78svh] md:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.4fr)] lg:items-center",
-                  i % 2 === 1 && "lg:[&>div:first-of-type]:order-2",
-                )}
-              >
-                <span aria-hidden className="absolute -right-4 top-1/2 -translate-y-1/2 font-sans text-[18rem] font-semibold leading-none text-ivory/[0.025] transition-transform duration-1000 group-hover:-translate-x-5 md:text-[34rem]">0{i + 1}</span>
-                <div className="relative">
-                  <p className="mb-5 text-[0.58rem] uppercase tracking-[0.34em] text-dust/60">Edition 0{i + 1}</p>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <h3 className="font-display text-[clamp(3.5rem,8vw,8rem)] leading-[0.8] text-ivory">
-                      {t.name}
-                    </h3>
-                    {t.badge && <span className="stamp text-signal">{t.badge}</span>}
-                  </div>
-                  <p className="mt-8 font-display text-[clamp(2.1rem,4vw,3.5rem)] italic leading-none text-dust">
-                    {t.price}
-                  </p>
-                  <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-muted-foreground">
-                    {t.lead}
-                  </p>
-                </div>
-
-                <div className="relative">
-                  <ul className="grid gap-x-10 gap-y-0 sm:grid-cols-2">
-                    {t.features.map((f) => (
-                      <li
-                        key={f}
-                        className="flex items-baseline gap-3 border-b border-border/50 py-3 text-[0.9rem] leading-relaxed text-ivory/85"
-                      >
-                         <span aria-hidden className="h-px w-3 shrink-0 translate-y-[-0.3em] bg-dust/50" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
+        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-dust">Every website includes custom design, mobile optimization, contact forms and SEO foundations. Choose by scale and what your business needs to do.</p>
+        <div className="package-comparison mt-10 grid border-t border-border lg:grid-cols-3">
+          {TIERS.map((t, i) => {
+            const summary = PACKAGES[i];
+            if (!summary) return null;
+            return (
+              <article key={t.name} className="package-edition min-w-0 border-b border-border py-9 lg:px-8 lg:first:pl-0 lg:last:pr-0">
+                <p className={`mb-5 text-xs uppercase ${summary.recommended ? "text-signal" : "text-dust"}`}>Edition 0{i + 1} / {summary.recommended ? "Recommended · Most popular" : i === 0 ? "The foundations" : "Custom ambition"}</p>
+                <h3 className="font-display text-5xl leading-none text-ivory">{t.name}</h3>
+                <p className="mt-5 font-sans text-3xl font-medium text-ivory">{summary.price}</p>
+                <p className="package-audience mt-5 text-sm leading-relaxed text-dust">{summary.audience}</p>
+                <dl className="mt-6 text-sm">
+                  <div className="flex justify-between border-t border-border py-3"><dt className="text-dust">Pages</dt><dd className="text-ivory">Up to {summary.pages}</dd></div>
+                  <div className="flex justify-between border-t border-border py-3"><dt className="text-dust">Revision rounds</dt><dd className="text-ivory">{summary.revisions}</dd></div>
+                  <div className="flex justify-between gap-3 border-t border-border py-3"><dt className="text-dust">Turnaround</dt><dd className="text-right text-ivory">{summary.timeline}</dd></div>
+                </dl>
+                <p className="package-difference border-t border-border pt-5 text-sm leading-relaxed text-ivory">{summary.difference}</p>
+                <div className="mt-7"><MagneticLink href="#start" variant={summary.recommended ? "gold" : "ghost"} className="w-full">Choose {t.name}</MagneticLink></div>
+                <details className="mt-6 border-t border-border pt-5">
+                  <summary className="cursor-pointer text-sm text-dust">Full inclusions</summary>
+                  <p className="mt-4 text-sm leading-relaxed text-dust">{t.lead}</p>
+                  <ul className="mt-4 space-y-3">
+                    {(i === 1 ? [...TIERS[0].features, ...t.features] : t.features).map(f => <li key={f} className="border-b border-border/50 pb-3 text-sm leading-relaxed text-ivory">{f}</li>)}
                   </ul>
-                  <p className="mt-6 text-[0.62rem] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground/70">
-                    {t.turnaround}
-                  </p>
-                </div>
-
-                <div className="relative lg:col-start-2">
-                  <MagneticLink href="#start" variant={t.badge ? "gold" : "ghost"}>
-                    Choose {t.name.toLowerCase()}
-                  </MagneticLink>
-                </div>
+                  <p className="mt-4 text-xs leading-relaxed text-dust">{t.turnaround}</p>
+                </details>
               </article>
-            </Reveal>
-          ))}
+            );
+          })}
         </div>
+        <p className="mt-5 text-xs leading-relaxed text-dust">Typical turnaround excludes client delays. Elite is quoted to your scope.</p>
 
         <div className="mt-20 grid gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
           <div>

@@ -755,6 +755,19 @@
 .signature-finale .signature-direction { height: 3rem; }
 .signature-finale .signature-direction svg { height: 2rem; width: 2rem; }
 .hero-footer { opacity: 1; }
+.hero-practical-offer { font-weight: 500; }
+.package-audience { min-height: 3rem; }
+.package-difference { min-height: 6rem; }
+@media (min-width: 1024px) {
+  .package-edition + .package-edition { border-left: 1px solid var(--border); }
+}
+@media (max-width: 767px) {
+  .hero-footer { gap: 1rem; padding-top: 1rem; background: var(--ink); }
+  .hero-footer > div:last-child { flex-direction: row; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  .hero-footer .signature-action { width: 100%; }
+  .hero-footer > div:last-child > a:last-child { padding: .35rem 0; }
+  .package-audience, .package-difference { min-height: 0; }
+}
 .hero-opening-proof {
   position: absolute;
   inset: 0;
