@@ -11,7 +11,7 @@
 - [x] Refine pricing into large editorial creative editions
 - [x] Connect chapter transitions and reduce repetitive reveal motion
 - [x] Cinematic mobile QA at 390px and desktop QA
-- [ ] Make the practical offer and inquiry action visible immediately
-- [ ] Add quick package comparison with full inclusions available
-- [ ] Save inquiries directly and verify genuine confirmation
+- [x] Make the practical offer and inquiry action visible immediately
+- [x] Add quick package comparison with full inclusions available
+- [x] Save inquiries directly and verify genuine confirmation
 - [ ] Verify inquiry notification delivery — requires a verified sender domain
