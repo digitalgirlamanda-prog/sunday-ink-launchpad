@@ -1,4 +1,4 @@
-import { describe, it, expect } from "bun:test";
+import { describe, it, expect } from "vitest";
 import { PACKAGES } from "./pricing-data";
 import { inquirySchema } from "./inquiry-schema";
 

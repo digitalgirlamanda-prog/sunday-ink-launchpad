@@ -116,7 +116,7 @@ export function Pricing() {
                   <summary className="cursor-pointer text-sm text-dust">Full inclusions</summary>
                   <p className="mt-4 text-sm leading-relaxed text-dust">{t.lead}</p>
                   <ul className="mt-4 space-y-3">
-                    {(i === 1 ? [...TIERS[0].features, ...t.features] : t.features).map(f => <li key={f} className="border-b border-border/50 pb-3 text-sm leading-relaxed text-ivory">{f}</li>)}
+                    {(i === 1 ? [...(TIERS[0]?.features ?? []), ...t.features] : t.features).map(f => <li key={f} className="border-b border-border/50 pb-3 text-sm leading-relaxed text-ivory">{f}</li>)}
                   </ul>
                   <p className="mt-4 text-xs leading-relaxed text-dust">{t.turnaround}</p>
                 </details>
