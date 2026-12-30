@@ -1,12 +1,10 @@
+import { Opportunity } from "@/components/site/Opportunity";
 import { Studio, Plans } from "@/components/site/Studio";
 import { createFileRoute } from "@tanstack/react-router";
 import { InkFilters } from "@/components/site/InkStroke";
-import { Shift } from "@/components/site/Shift";
-import { Work } from "@/components/site/Work";
+
 import { Services } from "@/components/site/Services";
-import { Specialty } from "@/components/site/Specialty";
-import { RevenueMath } from "@/components/site/RevenueMath";
-import { Craft } from "@/components/site/Craft";
+
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 
@@ -23,12 +21,6 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Montserrat:wght@400;500;600&display=swap",
-      },
     ],
     scripts: [
       {
@@ -59,14 +51,10 @@ function Index() {
       <InkFilters />
       <main>
         <Studio />
+        <Opportunity />
         <Services />
         <Plans />
-        <Shift />
-        <Work />
 
-        <Specialty />
-        <RevenueMath />
-        <Craft />
         <Contact />
       </main>
       <Footer />

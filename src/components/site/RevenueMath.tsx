@@ -173,7 +173,7 @@ export function RevenueMath() {
                 costs vary by property and platform.
               </p>
               <div className="hidden lg:block">
-                <MagneticLink href="#start" variant="ink">
+                <MagneticLink href="/#start" variant="ink">
                   Build my direct-booking brand
                 </MagneticLink>
               </div>
@@ -264,7 +264,7 @@ export function RevenueMath() {
         </div>
 
         <div className="mt-12 lg:hidden">
-          <MagneticLink href="#start" variant="ink">
+          <MagneticLink href="/#start" variant="ink">
             Build my direct-booking brand
           </MagneticLink>
         </div>

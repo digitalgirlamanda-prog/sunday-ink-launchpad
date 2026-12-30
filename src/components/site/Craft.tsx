@@ -112,7 +112,7 @@ export function Craft() {
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
             If your website feels forgettable, your brand becomes forgettable.
           </p>
-          <MagneticLink href="#start">Let&rsquo;s build yours</MagneticLink>
+          <MagneticLink href="/#start">Let&rsquo;s build yours</MagneticLink>
         </div>
       </div>
     </section>

@@ -78,6 +78,25 @@ export function Studio() {
     [ready, enable] = useState(false);
   const [status, set] = useState(""),
     [busy, active] = useState(false);
+  const [seconds, tick] = useState(0);
+  const [muted, mute] = useState(false);
+  const mic = useRef<MediaStreamTrack | null>(null);
+  const [sticky, show] = useState(false);
+  useEffect(() => {
+    const check = () =>
+      show(
+        window.scrollY > 440 &&
+          (document.getElementById("start")?.getBoundingClientRect().top ?? 0) > window.innerHeight,
+      );
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    const stop = () => close.current();
+    window.addEventListener("pagehide", stop);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("pagehide", stop);
+    };
+  }, []);
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<() => void>(() => {});
   const demo = scenarios[index]!;
@@ -99,9 +118,14 @@ export function Studio() {
       peer: RTCPeerConnection | undefined;
     const audio = new Audio();
     let timer = window.setTimeout(() => end("Connection timed out."), 30000);
+    let countdown: number | undefined;
     function end(message = "") {
       if (ended) return;
       ended = true;
+      clearInterval(countdown);
+      tick(0);
+      mic.current = null;
+      mute(false);
       clearTimeout(timer);
       stream?.getTracks().forEach((track) => track.stop());
       peer?.close();
@@ -111,7 +135,7 @@ export function Studio() {
     }
     close.current = () => end();
     active(true);
-    set("Connecting…");
+    set("Allow microphone access to connect. You can cancel at any time.");
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (ended) {
@@ -126,11 +150,17 @@ export function Studio() {
       pc.onconnectionstatechange = () => {
         if (["failed", "disconnected"].includes(pc.connectionState)) end("Disconnected.");
       };
-      pc.addTrack(stream.getAudioTracks()[0]!, stream);
+      mic.current = stream.getAudioTracks()[0]!;
+      mic.current.onended = () => end("Microphone disconnected.");
+      pc.addTrack(mic.current, stream);
+      set("Connecting to June…");
       const channel = pc.createDataChannel("oai-events");
+      channel.onclose = () => end("Call ended.");
       channel.onopen = () => {
         if (ended) return;
         set("On call with June");
+        tick(90);
+        countdown = window.setInterval(() => tick((n) => Math.max(0, n - 1)), 1000);
         clearTimeout(timer);
         timer = window.setTimeout(() => end("Demo complete."), 90000);
         channel.send(JSON.stringify({ type: "response.create" }));
@@ -139,19 +169,31 @@ export function Studio() {
       await pc.setLocalDescription(offer);
       const sdp = await connectVoice({ data: { index, sdp: offer.sdp! } });
       if (!ended) await pc.setRemoteDescription({ type: "answer", sdp });
-    } catch {
-      end("Couldn’t connect. Check microphone access or try the sample.");
+    } catch (error) {
+      end(
+        error instanceof DOMException && error.name === "NotAllowedError"
+          ? "Microphone access denied. Allow it in site settings or use the sample."
+          : "Couldn’t connect. Check microphone access or try the sample.",
+      );
     }
   }
   return (
     <div className="studio" id="top">
+      {sticky && (
+        <a className="consult-float" href="#start">
+          Request a consultation ↗
+        </a>
+      )}
       <header>
         <a className="word" href="#top">
           Sunday <i>&amp;</i> Ink
         </a>
-        <nav data-open={menu} onClick={() => setMenu(false)}>
+        <nav id="main-links" data-open={menu} onClick={() => setMenu(false)}>
           {["Services", "Work", "Pricing", "Contact"].map((x) => (
-            <a key={x} href={"#" + (x === "Contact" ? "start" : x.toLowerCase())}>
+            <a
+              key={x}
+              href={x === "Work" ? "/work" : "#" + (x === "Contact" ? "start" : x.toLowerCase())}
+            >
               {x}
             </a>
           ))}
@@ -160,6 +202,7 @@ export function Studio() {
         <button
           className="toggle"
           aria-label="Toggle navigation"
+          aria-controls="main-links"
           aria-expanded={menu}
           onClick={() => setMenu(!menu)}
         >
@@ -172,13 +215,15 @@ export function Studio() {
             <b /> AI &amp; digital design studio
           </small>
           <h1>
-            Every call,
+            Missed calls.
             <br />
-            <i>answered.</i>
+            Missed revenue.
+            <br />
+            <i>Never again.</i>
           </h1>
           <p>
-            AI receptionists, automated follow-ups, and custom websites for service businesses that
-            can’t afford to miss a lead.
+            Meet June, your 24/7 AI receptionist. She answers questions, handles appointments and
+            captures leads while you work or sleep.
           </p>
           <div className="actions">
             <Button
@@ -188,16 +233,16 @@ export function Studio() {
               onClick={() => open(index)}
             >
               <AudioLines />
-              Try the AI receptionist
+              Talk to June.
             </Button>
-            <a href="#services">
-              Our services <ArrowDown size={17} />
+            <a href="#calculator">
+              Calculate your missed revenue. <ArrowDown size={17} />
             </a>
           </div>
         </div>
         <div className="orb">
           <Signal />
-          <small>Fig. 01 &nbsp; / &nbsp; Voice waveform</small>
+          <small>June &nbsp; / &nbsp; AI receptionist</small>
         </div>
       </section>
       <div className="industries">
@@ -220,6 +265,11 @@ export function Studio() {
         <h2>
           Meet <i>June.</i>
         </h2>
+        {busy && (
+          <div className="call-art">
+            <Signal />
+          </div>
+        )}
         <div className="choices">
           {scenarios.map((s, i) => (
             <button disabled={busy} aria-pressed={index === i} key={i} onClick={() => open(i)}>
@@ -229,14 +279,31 @@ export function Studio() {
         </div>
         <p>
           {ready
-            ? "90-second AI call via OpenAI. Use fictional details only. No real bookings."
-            : "Live voice is offline. Explore a scripted sample below. No real bookings."}
+            ? "90-second AI call via OpenAI. Your microphone audio goes to OpenAI. Use fictional details only. No real bookings."
+            : "Live voice is unavailable. Try a scripted conversation below. No real bookings."}
         </p>
         {ready && (
           <button className="speak" onClick={() => (busy ? close.current() : call())}>
             <Mic size={18} />
-            {busy ? "End call" : "Start voice call"}
+            {busy ? (seconds ? "End call" : "Cancel") : "Start voice call"}
           </button>
+        )}
+        {busy && seconds > 0 && (
+          <>
+            <button
+              className="mute"
+              aria-pressed={muted}
+              onClick={() => {
+                if (mic.current) {
+                  mic.current.enabled = muted;
+                  mute(!muted);
+                }
+              }}
+            >
+              {muted ? "Unmute" : "Mute"}
+            </button>
+            <span role="timer">{seconds}s left</span>
+          </>
         )}
         <p role="status">{status}</p>
         {!busy && (
@@ -271,7 +338,7 @@ export function Studio() {
 export function Plans() {
   return (
     <section id="pricing" className="plans">
-      <small>01 — Monthly packages</small>
+      <small>Monthly packages</small>
       <h2>
         Choose your <i>setup.</i>
       </h2>

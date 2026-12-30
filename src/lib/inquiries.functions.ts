@@ -10,7 +10,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
     const sender = process.env["INQUIRY_FROM"];
     const token = process.env["RESEND_API_KEY"];
     let notified = false;
-    if (sender && token) {
+    if (sender && token && process.env["ENABLE_EMAIL"] === "true") {
       try {
         const response = await fetch("https://api.resend.com/emails", {
           method: "POST",

@@ -55,7 +55,7 @@ export function Specialty() {
           </Reveal>
           <Reveal delay={260}>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <MagneticLink href="#start">Rental owners start here</MagneticLink>
+              <MagneticLink href="/#start">Rental owners start here</MagneticLink>
               <MagneticLink href="#math" variant="ghost">
                 See the math
               </MagneticLink>

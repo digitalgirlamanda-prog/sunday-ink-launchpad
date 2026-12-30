@@ -27,7 +27,7 @@ export function Footer() {
                 ["Web design", "#services"],
                 ["Brand identity", "#services"],
                 ["Business automation", "#services"],
-                ["Vacation rentals", "#specialty"],
+                ["Vacation rentals", "/work#specialty"],
                 ["Pricing", "#pricing"],
               ].map(([label, href]) => (
                 <li key={label}>
@@ -45,15 +45,15 @@ export function Footer() {
             </p>
             <ul className="mt-5 space-y-3 text-sm">
               {[
-                ["Knoll House", "#work"],
-                ["Tiki Waikiki", "#work"],
+                ["Knoll House", "/work#work"],
+                ["Tiki Waikiki", "/work#work"],
                 ["Harry's Lake House", "https://poconolakeescape.com"],
-                ["Noah's House", "#work"],
+                ["Noah's House", "/work#work"],
               ].map(([label, href]) => (
                 <li key={label}>
                   <a
                     href={href}
-                    target={href!.startsWith("#") ? "_self" : "_blank"}
+                    target={href!.startsWith("/") ? "_self" : "_blank"}
                     rel="noreferrer"
                     className="rule-draw text-muted-foreground hover:text-ivory"
                   >
@@ -84,8 +84,8 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-[0.62rem] uppercase tracking-[0.24em] text-muted-foreground/70 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Sunday &amp; Ink. All rights reserved.</p>
           <p className="flex gap-6">
-            <span>Privacy policy — coming soon</span>
-            <span>Terms — coming soon</span>
+            <a href="/privacy">Privacy policy</a>
+            <a href="/terms">Terms</a>
           </p>
         </div>
       </div>

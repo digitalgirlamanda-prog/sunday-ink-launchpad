@@ -23,3 +23,27 @@ export async function saveBrief(b: Omit<InquiryInput, "website">) {
     }
   }
 }
+
+// Atomic counters shared across Worker instances. Fail closed if storage is unavailable.
+export async function reserveVoice(now: number) {
+  if (import.meta.env["VITE_STORAGE"] !== "d1") return;
+  // @ts-expect-error supplied by the hosting runtime
+  const { env } = await import("cloudflare:workers");
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS voice_limits (bucket TEXT PRIMARY KEY, period INTEGER, attempts INTEGER)",
+  ).run();
+  for (const [bucket, duration, limit] of [
+    ["minute", 60000, 5],
+    ["day", 86400000, 30],
+  ] as const) {
+    const row = await env.DB.prepare(
+      `INSERT INTO voice_limits VALUES (?, ?, 1)
+ ON CONFLICT(bucket) DO UPDATE SET period=excluded.period,
+ attempts=CASE WHEN period=excluded.period THEN attempts+1 ELSE 1 END
+ RETURNING attempts`,
+    )
+      .bind(bucket, Math.floor(now / duration))
+      .first();
+    if (!row || row.attempts > limit) throw Error("Voice limit reached");
+  }
+}

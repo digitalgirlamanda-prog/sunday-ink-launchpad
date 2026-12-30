@@ -893,3 +893,83 @@
 .plans{padding-block:64px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.studio *{transition:none!important}}
+
+.studio{overflow:clip}
+.intro h1{font-size:clamp(60px,7.6vw,164px);line-height:.94}
+.actions{flex-wrap:wrap;gap:18px}
+.actions a{padding-block:12px}
+.orb small{bottom:-2%}
+.studio small,.plans small,.industries sup,.opportunity small,.brief small{font:500 13px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.call-art{width:128px;margin:auto}
+.studio dialog{font-size:16px}
+.choices button,.sample button,.dismiss,.mute,.studio dialog a{min-height:44px;font-size:15px}
+.studio dialog a{display:inline-flex;align-items:center}
+.mute{padding:10px 16px;text-decoration:underline}
+.studio button:disabled{cursor:default;opacity:.65}
+.consult-float{display:none}
+.opportunity,.brief{display:grid;grid-template-columns:1fr 1fr;gap:7vw;background:#f2eee5;color:#090909;padding:7vw 5.5vw;align-items:center}
+.opportunity>*,.brief>*,.brief form>*{min-width:0}
+.opportunity h2,.brief h2,.policy h1{font:400 clamp(54px,6vw,120px)/.98 "Instrument Serif",serif;letter-spacing:-.035em;margin:22px 0 36px;text-wrap:balance}
+.slider{margin-top:20px}
+.slider label{display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600}
+.slider strong{font-size:22px;font-variant-numeric:tabular-nums}
+.slider input{width:100%;height:44px;accent-color:#090909;cursor:pointer}
+.forecast{background:var(--ink);color:var(--paper);padding:clamp(22px,4vw,85px)}
+.forecast strong{font:400 clamp(52px,5.2vw,114px)/1.1 "Instrument Serif";letter-spacing:-.03em;display:block;margin:10px 0 24px;color:var(--signal)}
+.forecast p{color:#d4d2cb;font-size:16px;margin:16px 0}
+.forecast .pill{margin-top:14px}
+.brief{border-top:1px solid #aaa89f}
+.brief h3{font:44px "Instrument Serif"}
+.brief p{max-width:36ch;margin:14px 0}
+.brief a,.policy a,.back a{text-decoration:underline;text-underline-offset:4px}
+.brief form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:15px}
+.brief label{font-weight:600}
+.brief input:not([hidden]),.brief select,.brief textarea{display:block;background:transparent;border-bottom:1px solid #696963;width:100%;padding:10px 0;font-size:16px;min-height:46px;font-weight:400;border-radius:0}
+.brief .full{grid-column:1/-1}
+.brief .pill{background:var(--ink);color:var(--paper)}
+.brief .pill:hover{background:#343431}
+.policy{margin:auto;max-width:790px;padding:64px 6vw 100px;line-height:1.7;color:var(--paper);overflow-wrap:anywhere}
+.policy h2{font:38px/1.15 "Instrument Serif";margin:40px 0 14px}
+.policy p{margin:16px 0;font-size:17px;color:#dedcd6}
+.policy a,.back a{color:var(--signal)}
+.back{display:flex;justify-content:space-between;gap:20px;color:var(--paper);padding:26px 5.5vw}
+footer p[class*="text-[0."],footer div[class*="text-[0."]{font-size:13px;color:var(--dust);letter-spacing:.1em}
+footer nav a,footer li a{font-size:16px;color:var(--paper)}
+footer a{display:inline-block;padding-block:6px}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:960px){
+.opportunity,.brief{grid-template-columns:1fr;gap:38px;padding-block:64px}
+.forecast strong{font-size:clamp(44px,11vw,80px)}
+}
+@media(max-width:760px){
+.intro h1{font-size:min(15.1vw,100px)}
+.actions{align-items:flex-start;flex-direction:column;gap:6px;font-size:16px}
+.actions .pill{font-size:16px;min-height:54px;padding:14px 24px}
+.studio .toggle{display:grid;place-items:center;width:44px;height:44px}
+.studio header{gap:6px}
+.studio header .pill{min-height:44px;font-size:14px}
+.studio nav a{padding:8px}
+.studio .orb{margin-bottom:38px}
+.consult-float{display:block;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:14px;z-index:20;color:#090909;background:var(--signal);padding:12px 18px;border-radius:32px;box-shadow:0 3px 20px #0003;font-size:15px;font-weight:700}
+body:has(dialog[open]){overflow:hidden}
+html{scroll-padding-bottom:80px}
+.industries button{min-height:46px}
+.brief form{grid-template-columns:minmax(0,1fr)}
+.choices button{padding-inline:10px}
+#services button{min-height:46px}
+#services p{font-size:max(16px,1em)}
+footer p.flex{flex-wrap:wrap}
+}
+@media(max-width:380px){
+.word{font-size:25px}
+.studio header .pill{padding-inline:10px}
+.studio small,.forecast small{letter-spacing:.04em}
+.forecast{padding:18px}
+.forecast .pill{padding-inline:12px}
+}
+#services button>span:first-child{font-size:13px;color:#514f47}
+#services button[aria-pressed=false] .text-outline-ink{color:#5a5954;-webkit-text-stroke:0}
+#services button:hover .text-outline-ink{color:#090909}
+#services button:focus-visible,.brief :focus-visible,.slider input:focus-visible{outline:3px solid #59594d;outline-offset:3px}
+#services .group{padding-block:4px}
+@media(prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

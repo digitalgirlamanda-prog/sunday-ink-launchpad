@@ -1,3 +1,4 @@
+import { reserveVoice } from "./storage.server";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { scenarios } from "./demo";
@@ -24,6 +25,7 @@ export const connectVoice = createServerFn({ method: "POST" })
       calls = 0;
     }
     if (++calls > 5) throw Error("Please try later");
+    await reserveVoice(Date.now());
     const scenario = scenarios[data.index]!;
     const form = new FormData();
     form.set("sdp", data.sdp);

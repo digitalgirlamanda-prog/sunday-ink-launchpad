@@ -3,8 +3,24 @@ import { MagneticLink, Reveal, SectionLabel } from "./primitives";
 import { cn } from "@/lib/utils";
 
 const SERVICES = [
-{id:"voice",index:"01",title:"AI VOICE",accent:"an AI receptionist",line:"A front desk for the calls you miss.",body:"We build an AI receptionist around the way you answer questions, qualify new inquiries and hand urgent calls to a person.",points:["Call routing","Appointment requests","Custom FAQs"]},
-{id:"automation",index:"02",title:"AUTOMATION",accent:"automation",line:"From first inquiry to follow-up.",body:"Connect your forms, calendar and CRM so your team has the context to pick up every conversation.",points:["Lead routing","Reminders","Workflow design"]},
+  {
+    id: "voice",
+    index: "01",
+    title: "AI VOICE",
+    accent: "an AI receptionist",
+    line: "A front desk for the calls you miss.",
+    body: "We build an AI receptionist around the way you answer questions, qualify new inquiries and hand urgent calls to a person.",
+    points: ["Call routing", "Appointment requests", "Custom FAQs"],
+  },
+  {
+    id: "automation",
+    index: "02",
+    title: "AUTOMATION",
+    accent: "automation",
+    line: "From first inquiry to follow-up.",
+    body: "Connect your forms, calendar and CRM so your team has the context to pick up every conversation.",
+    points: ["Lead routing", "Reminders", "Workflow design"],
+  },
   {
     id: "web",
     index: "03",
@@ -82,7 +98,10 @@ export function Services() {
   const current = SERVICES.find((s) => s.id === active) ?? SERVICES[0]!;
 
   return (
-    <section id="services" className="paper-grain relative overflow-hidden bg-paper px-5 py-24 text-ink md:px-10 md:py-36">
+    <section
+      id="services"
+      className="paper-grain relative overflow-hidden bg-paper px-5 py-24 text-ink md:px-10 md:py-36"
+    >
       {/* Giant index numeral behind the content */}
       <span
         aria-hidden
@@ -105,15 +124,18 @@ export function Services() {
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           {/* Oversized word list */}
-          <div className="flex flex-col items-start gap-2 md:gap-4" role="tablist" aria-label="Services">
+          <div
+            className="flex flex-col items-start gap-2 md:gap-4"
+            role="group"
+            aria-label="Services"
+          >
             {SERVICES.map((s) => {
               const isActive = s.id === active;
               return (
                 <div key={s.id} className="w-full">
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={isActive}
+                    aria-pressed={isActive}
                     onClick={() => setActive(s.id)}
                     className="group flex w-full items-baseline gap-4 text-left md:gap-6"
                   >
@@ -138,6 +160,7 @@ export function Services() {
                   </button>
                   {/* Mobile: content recomposes under the selected word */}
                   <div
+                    inert={!isActive}
                     className={cn(
                       "grid overflow-hidden pl-8 transition-[grid-template-rows,opacity] duration-700 [transition-timing-function:var(--ease-ink)] lg:hidden",
                       isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
@@ -154,7 +177,10 @@ export function Services() {
 
           {/* Desktop: recomposing editorial panel */}
           <div className="relative hidden border-l border-oxblood/30 pl-10 lg:block xl:pl-16">
-            <div key={current.id} className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div
+              key={current.id}
+              className="animate-in fade-in slide-in-from-bottom-4 duration-500"
+            >
               <ServiceBody s={current} />
             </div>
           </div>
@@ -173,7 +199,11 @@ function ServiceBody({ s }: { s: (typeof SERVICES)[number] }) {
         {s.points.map((pt, i) => (
           <span key={pt}>
             <span className="text-ink">{pt}</span>
-            {i < s.points.length - 1 && <span aria-hidden className="mx-2 text-oxblood">·</span>}
+            {i < s.points.length - 1 && (
+              <span aria-hidden className="mx-2 text-oxblood">
+                ·
+              </span>
+            )}
           </span>
         ))}
       </p>

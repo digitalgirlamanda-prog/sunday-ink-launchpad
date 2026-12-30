@@ -111,7 +111,7 @@ export function Work() {
       <div className="paper-grain bg-paper px-5 py-24 text-ink md:px-10 md:py-32">
         <div className="mx-auto flex max-w-[110rem] flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <p className="max-w-3xl font-display text-[clamp(2.2rem,6vw,5.5rem)] leading-[0.92]">Four visual languages. <span className="italic">Yours becomes the fifth.</span></p>
-          <MagneticLink href="#start" variant="ink">Start a new world</MagneticLink>
+          <MagneticLink href="/#start" variant="ink">Start a new world</MagneticLink>
         </div>
       </div>
     </section>
