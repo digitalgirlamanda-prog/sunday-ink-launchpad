@@ -7,18 +7,21 @@ url = "https://sunday-and-ink.starswifey614.chatgpt.site/"
 with sync_playwright() as runtime:
     browser = runtime.chromium.launch(executable_path=which("chromium"))
     page = browser.new_page(reduced_motion="reduce")
-    page.set_default_timeout(8000)
+    page.set_default_timeout(15000)
     page.on("pageerror", lambda error: print("Browser error", error))
     response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
     print(response.status, page.title(),flush=True)
+    print(page.locator("h1").first.inner_text(),flush=True)
     page.get_by_role("heading",name=re.compile("Missed calls")).wait_for()
     page.evaluate("document.fonts.ready")
-    for width in [320,375,390,430,768,1024,1440]:
+    for width in [320,375,430,768,1024,1440,390]:
         page.set_viewport_size({"width":width,"height":844})
+        page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+        page.evaluate("Promise.all(document.getAnimations().filter(a=>a.playState==='running' && a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})))")
         result = page.evaluate("""() => ({
             overflow: document.documentElement.scrollWidth-innerWidth,
             controls: [...document.querySelectorAll('button, input, select, textarea, .actions a')]
-                .filter(e=> e.offsetWidth && !e.closest('[inert]') && (e.getBoundingClientRect().right > innerWidth+1 || e.getBoundingClientRect().left < -1)).map(e=>e.outerHTML.slice(0,60)),
+                .filter(e=> e.offsetWidth && !e.closest('[inert]') && (e.getBoundingClientRect().right > innerWidth+1 || e.getBoundingClientRect().left < -1)).map(e=>[e.innerText.slice(0,10),Math.round(e.getBoundingClientRect().x),Math.round(e.getBoundingClientRect().right)]),
             unlabeled: [...document.querySelectorAll('input:not([hidden]), select, textarea')].filter(el=>!el.labels?.length).length
         })""")
         print(width,result,flush=True)
