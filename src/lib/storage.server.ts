@@ -5,7 +5,7 @@ const insert =
   "INSERT INTO project_inquiries (id,name,business,email,url,need,budget,details) VALUES (?,?,?,?,?,?,?,?)";
 export async function saveBrief(b: Omit<InquiryInput, "website">) {
   const fields = [b.id, b.name, b.business, b.email, b.url, b.need, b.budget, b.details];
-  if (import.meta.env.VITE_STORAGE === "d1") {
+  if (import.meta.env["VITE_STORAGE"] === "d1") {
     // @ts-expect-error provided by the Cloudflare worker runtime
     const { env } = await import("cloudflare:workers");
     await env.DB.prepare(schema).run();

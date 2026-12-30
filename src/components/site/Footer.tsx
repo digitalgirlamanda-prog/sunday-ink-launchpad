@@ -53,7 +53,7 @@ export function Footer() {
                 <li key={label}>
                   <a
                     href={href}
-                    target={href.startsWith("#") ? "_self" : "_blank"}
+                    target={href!.startsWith("#") ? "_self" : "_blank"}
                     rel="noreferrer"
                     className="rule-draw text-muted-foreground hover:text-ivory"
                   >
