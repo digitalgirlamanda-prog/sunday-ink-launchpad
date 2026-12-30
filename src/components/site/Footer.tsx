@@ -10,7 +10,7 @@ export function Footer() {
               <span className="font-display text-2xl tracking-[0.16em] text-ivory">INK</span>
             </div>
             <p className="mt-4 text-[0.65rem] uppercase tracking-[0.34em] text-gold">
-              Websites. Brands. Beautifully built.
+              AI receptionists. Automation. Design.
             </p>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
               A design studio for owner-led businesses that have outgrown templates — with a
@@ -26,7 +26,7 @@ export function Footer() {
               {[
                 ["Web design", "#services"],
                 ["Brand identity", "#services"],
-                ["Digital growth", "#services"],
+                ["Business automation", "#services"],
                 ["Vacation rentals", "#specialty"],
                 ["Pricing", "#pricing"],
               ].map(([label, href]) => (
@@ -41,19 +41,19 @@ export function Footer() {
 
           <nav aria-label="Work">
             <p className="text-[0.6rem] uppercase tracking-[0.3em] text-muted-foreground/70">
-              Selected work
+              Design concepts
             </p>
             <ul className="mt-5 space-y-3 text-sm">
               {[
-                ["Knoll House", "https://knoll-house-atlas.lovable.app"],
-                ["Tiki Waikiki", "https://tiki-waikiki-dream.lovable.app"],
+                ["Knoll House", "#work"],
+                ["Tiki Waikiki", "#work"],
                 ["Harry's Lake House", "https://poconolakeescape.com"],
-                ["Noah's House", "https://ethereal-web.lovable.app"],
+                ["Noah's House", "#work"],
               ].map(([label, href]) => (
                 <li key={label}>
                   <a
                     href={href}
-                    target="_blank"
+                    target={href.startsWith("#") ? "_self" : "_blank"}
                     rel="noreferrer"
                     className="rule-draw text-muted-foreground hover:text-ivory"
                   >
@@ -75,7 +75,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:Sundayandink@gmail.com" className="rule-draw break-all text-ivory hover:text-signal">Sundayandink@gmail.com</a>
+                <a href="mailto:sundayandink@gmail.com" className="rule-draw break-all text-ivory hover:text-signal">sundayandink@gmail.com</a>
               </li>
             </ul>
           </div>

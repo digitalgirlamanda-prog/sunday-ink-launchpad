@@ -1,7 +1,27 @@
+import { PACKAGES } from "./pricing-data";
 import { z } from "zod";
 
-export const NEEDS = ["Website", "Branding", "Website + Brand", "Vacation Rental Direct Booking", "Social", "Not sure"] as const;
-export const BUDGETS = ["Under $1,000", "$1,000 – $1,500", "$1,500 – $2,500", "$2,500 – $5,000", "$5,000+", "Not sure yet"] as const;
+export const NEEDS = [
+  PACKAGES[0].name,
+  PACKAGES[1].name,
+  PACKAGES[2].name,
+  "AI receptionist",
+  "Business automation",
+  "Website",
+  "Branding",
+  "Website + Brand",
+  "Vacation Rental Direct Booking",
+  "Social",
+  "Not sure",
+] as const;
+export const BUDGETS = [
+  "Under $1,000",
+  "$1,000 – $1,500",
+  "$1,500 – $2,500",
+  "$2,500 – $5,000",
+  "$5,000+",
+  "Not sure yet",
+] as const;
 
 export const inquirySchema = z.object({
   id: z.string().uuid(),

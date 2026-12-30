@@ -1,0 +1,5 @@
+# Sunday & Ink
+Use Node 24 and npm ci --legacy-peer-deps. Run npx vitest run and npx tsc --noEmit.
+For Node, npm run build and npm start, behind HTTPS. Set INQUIRY_DB to a writable persistent SQLite path outside the web root. For Sites, npm run build:site bundles the worker and client. Bind D1 as DB. Both create project_inquiries on first submission. Review records in the database when email is unavailable. Existing records have not moved.
+
+Set RESEND_API_KEY and INQUIRY_FROM (verified sender) server-side for notifications to sundayandink@gmail.com. Set OPENAI_API_KEY and ENABLE_VOICE=true only after approving usage costs and configuring provider limits and edge abuse controls. The 90-second browser timeout and per-process throttle are not billing caps. Test microphone access via HTTPS. Until then the samples are scripted. Keep all secrets out of VITE_* and Git. Confirm package scope and the pre-existing /preview offer before marketing. That route accepts requests and does not process payments.

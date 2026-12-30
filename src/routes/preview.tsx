@@ -1,3 +1,4 @@
+import {submitInquiry} from "@/lib/inquiries.functions"
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, SectionLabel, useInView, useSectionProgress } from "@/components/site/primitives";
@@ -390,7 +391,7 @@ function Objections() {
           <p className="font-display text-3xl italic text-gold-foil md:text-5xl">No.</p>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
             You&rsquo;ve seen our work. You&rsquo;ve seen your preview. You know the price. If
-            you&rsquo;re ready, checkout takes about a minute.
+            you&rsquo;re ready, requesting your rate takes about a minute.
           </p>
         </>
       ),
@@ -463,15 +464,19 @@ function Close() {
           </div>
 
           <form
-            onSubmit={(e) => {
+            onSubmit={async(e) => {
               e.preventDefault();
-              setSent(true);
-              toast.success("Received — your secure payment link is on its way.");
+              const form=new FormData(e.currentTarget)
+              setSent(true)
+              try{
+               await submitInquiry({data:{name:String(form.get("name")),business:String(form.get("business")),email:String(form.get("email")),details:"Preview rate request — $699. Phone: "+form.get("phone"),budget:"Under $1,000",need:"Website",id:crypto.randomUUID(),url:"",website:""}})
+              }catch{setSent(false);toast.error("Could not save. Contact sundayandink@gmail.com.");return}
+              toast.success("Request saved. No payment has been taken.");
             }}
             className="border border-border bg-ink/60 p-6 backdrop-blur-sm md:p-8"
           >
             <p className="text-[0.6rem] uppercase tracking-[0.3em] text-gold">
-              Secure checkout &mdash; about a minute
+              Request your preview rate
             </p>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {[
@@ -500,7 +505,7 @@ function Close() {
               disabled={sent}
               className="group mt-8 inline-flex w-full items-center justify-between gap-6 bg-gold px-7 py-5 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-ink transition-colors duration-500 hover:bg-gold-bright disabled:opacity-60"
             >
-              <span>{sent ? "Sent — check your inbox" : "Yes — build mine"}</span>
+              <span>{sent ? "Request submitted" : "Yes — build mine"}</span>
               <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-2">
                 &rarr;
               </span>

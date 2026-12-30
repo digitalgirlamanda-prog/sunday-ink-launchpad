@@ -3,9 +3,11 @@ import { MagneticLink, Reveal, SectionLabel } from "./primitives";
 import { cn } from "@/lib/utils";
 
 const SERVICES = [
+{id:"voice",index:"01",title:"AI VOICE",accent:"an AI receptionist",line:"A front desk for the calls you miss.",body:"We build an AI receptionist around the way you answer questions, qualify new inquiries and hand urgent calls to a person.",points:["Call routing","Appointment requests","Custom FAQs"]},
+{id:"automation",index:"02",title:"AUTOMATION",accent:"automation",line:"From first inquiry to follow-up.",body:"Connect your forms, calendar and CRM so your team has the context to pick up every conversation.",points:["Lead routing","Reminders","Workflow design"]},
   {
     id: "web",
-    index: "01",
+    index: "03",
     title: "WEB",
     accent: "a custom site",
     line: "Sites people remember.",
@@ -19,7 +21,7 @@ const SERVICES = [
   },
   {
     id: "redesign",
-    index: "02",
+    index: "04",
     title: "REDESIGN",
     accent: "a redesign",
     line: "For sites that stopped working.",
@@ -33,7 +35,7 @@ const SERVICES = [
   },
   {
     id: "landing",
-    index: "03",
+    index: "05",
     title: "LANDING",
     accent: "a landing page",
     line: "One page. One decision.",
@@ -47,7 +49,7 @@ const SERVICES = [
   },
   {
     id: "brand",
-    index: "04",
+    index: "06",
     title: "BRAND",
     accent: "brand direction",
     line: "Make the business feel like something.",
@@ -61,7 +63,7 @@ const SERVICES = [
   },
   {
     id: "content",
-    index: "05",
+    index: "07",
     title: "CONTENT",
     accent: "content support",
     line: "Give people a reason to stop scrolling.",
@@ -76,7 +78,7 @@ const SERVICES = [
 ];
 
 export function Services() {
-  const [active, setActive] = useState("web");
+  const [active, setActive] = useState("voice");
   const current = SERVICES.find((s) => s.id === active) ?? SERVICES[0]!;
 
   return (
@@ -97,7 +99,7 @@ export function Services() {
         </Reveal>
         <Reveal delay={80}>
           <h2 className="mt-6 max-w-4xl font-display text-[clamp(2.1rem,6.4vw,5.4rem)] leading-[0.92]">
-            FIVE WAYS WE MAKE YOU <span className="italic text-oxblood">unmistakable.</span>
+            Services that make you <span className="italic text-oxblood">unmistakable.</span>
           </h2>
         </Reveal>
 
@@ -125,7 +127,7 @@ export function Services() {
                     </span>
                     <span
                       className={cn(
-                        "font-display text-[clamp(2.1rem,7vw,5.6rem)] leading-[0.98] transition-all duration-700 [transition-timing-function:var(--ease-ink)]",
+                        "font-display text-[clamp(2.1rem,5.6vw,5rem)] leading-[0.98] transition-all duration-700 [transition-timing-function:var(--ease-ink)]",
                         isActive
                           ? "translate-x-2 text-ink md:translate-x-4"
                           : "text-outline-ink group-hover:text-ink-soft/70 group-hover:[-webkit-text-stroke-width:0]",

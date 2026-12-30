@@ -1,3 +1,6 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource/instrument-serif/latin.css";
+@import "@fontsource/instrument-serif/latin-italic.css";
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -128,8 +131,8 @@
   --input: rgb(242 238 229 / 20%);
   --ring: var(--signal);
 
-  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
-  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Instrument Serif", "Didot", Georgia, serif;
+  --font-sans: "Manrope Variable", "Helvetica Neue", Arial, sans-serif;
 
   --gradient-gold: linear-gradient(
     100deg,
@@ -815,3 +818,78 @@
   .signature-action { min-height: 3.5rem; }
   .signature-finale { min-height: 7rem; padding: 1.5rem; font-size: 1rem; gap: 1rem; }
 }
+
+.studio,.plans{background:#090909;color:var(--paper);padding:0 5.5vw}
+.studio header,.studio nav,.actions,.industries,.industries button,.choices,.speak,.actions a{display:flex;align-items:center}
+.studio header{height:96px;border-bottom:1px solid #ffffff30;justify-content:space-between;position:relative;z-index:4}
+.word{font: 38px/1 "Instrument Serif";letter-spacing:-.045em}
+.word i,.studio small b,.studio dialog i,.plans i{color:var(--signal)}
+.studio nav{gap:3vw;font-size:14px}
+.studio .toggle{display:none}
+.studio button,.plans a{cursor:pointer}
+.studio nav a:hover,.actions a:hover,.industries button:hover{color:var(--signal)}
+.pill.signature-action,.speak{display:inline-flex;justify-content:center;border-radius:99px;gap:12px;font:700 15px/1.25 var(--font-sans);text-transform:none;background:var(--signal);color:var(--ink);min-height:56px;padding:14px 24px;transition:background .25s,transform .25s}
+.pill.signature-action:before{display:none}
+.pill.signature-action svg{width:21px;height:21px;transition:transform .3s}
+.studio header .pill{min-height:43px;font-size:14px;padding:10px 20px;background:var(--paper)}
+.pill.signature-action:hover,.speak:hover{transform:translateY(-3px);background:white}
+.pill:hover svg,.industries button:hover svg{transform:rotate(45deg)}
+.intro{display:grid;grid-template-columns:51% 49%;align-items:center;min-height:clamp(575px,47vw,850px);position:relative}
+.pitch{padding:5vw 0;z-index:1}
+.studio small,.plans small,.industries sup{display:flex;align-items:center;gap:12px;font:11px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dust)}
+.studio small b{height:8px;width:8px;background:currentColor;border-radius:50%;box-shadow:0 0 14px #d9f20a80}
+.intro h1,.plans h2,.studio dialog h2{font:400 clamp(90px,10.6vw,215px)/.86 "Instrument Serif",serif;letter-spacing:-.048em;margin:30px 0 34px}
+.intro h1 i{color:var(--signal)}
+.pitch p{font-size:clamp(16px,1.28vw,22px);line-height:1.55;max-width:27em;color:#cfcec6;letter-spacing:-.012em}
+.actions{margin-top:34px;gap:30px;font-size:15px}
+.actions a{gap:9px}
+.orb{position:relative;aspect-ratio:1}
+.orb canvas{position:absolute;width:122%;max-width:none;top:-11%;left:-11%;filter:drop-shadow(0 0 22px #d9f20a19)}
+.orb small{position:absolute;bottom:3%;width:100%;justify-content:center;font-size:10px}
+.industries{border-top:1px solid #ffffff38;padding:32px 0;justify-content:space-between}
+.industries button{font:clamp(23px,2.4vw,46px) "Instrument Serif";letter-spacing:-.02em;gap:1.1vw;transition:color .2s}
+.industries sup{color:var(--signal)}
+.industries svg{transition:transform .25s;width:20px}
+.studio dialog{background:#171715;color:var(--paper);border:1px solid #ffffff38;margin:auto;padding:clamp(18px,4vw,40px);width:min(540px,94%);max-height:90dvh;border-radius:20px;font-size:14px}
+.studio dialog::backdrop{background:#000b;backdrop-filter:blur(7px)}
+.dismiss{position:absolute;right:16px;top:14px;padding:8px}
+.studio dialog h2{font-size:64px;margin:22px 0}
+.choices{gap:6px;flex-wrap:wrap}
+.choices button{border:1px solid #ffffff55;padding:9px 12px;border-radius:24px;font-size:13px}
+.choices [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.studio dialog p{margin:14px 0;color:var(--dust)}
+.sample{margin:18px 0;border-block:1px solid #ffffff30;padding:20px 0}
+.sample button,.studio dialog a,.plans>p a{color:var(--signal);text-align:left;text-decoration:underline;text-underline-offset:4px}
+.plans{padding-block:8vw}
+.plans h2{font-size:clamp(58px,7vw,125px)}
+.plans>div{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw}
+.plans article{border-top:1px solid var(--signal);padding:24px 0;display:flex;flex-direction:column;align-items:start}
+.plans h3{font-size:clamp(19px,1.8vw,34px);letter-spacing:-.045em}
+.plans p{color:var(--dust);margin:10px 0}
+.plans strong{font:68px/1 "Instrument Serif";margin-top:auto;padding-top:22px}
+.plans ul{margin:20px 0;line-height:2}
+@media(max-width:960px){
+.actions{gap:16px;flex-wrap:wrap}
+.plans>div{grid-template-columns:1fr}
+.plans article{padding-bottom:40px}
+}
+@media(max-width:760px){
+.studio header{height:74px;gap:14px}
+.word{font-size:29px}
+.studio header .pill{margin-left:auto;padding:9px 14px;gap:6px;font-size:13px}
+.studio .toggle{display:block}
+.studio nav{display:none;position:absolute;top:100%;left:-5.5vw;width:100vw;background:var(--ink);padding:26px;font-size:20px}
+.studio nav[data-open=true]{display:grid}
+.intro{display:block}
+.pitch{padding:44px 0 0;position:relative}
+.intro h1{font-size:clamp(76px,21vw,130px);margin:24px 0}
+.actions{margin-top:22px;font-size:13px}
+.actions .pill{padding:12px 16px;font-size:13px;gap:7px;min-height:50px}
+.orb{width:min(90%,410px);margin:8px auto 24px}
+.orb small{bottom:0}
+.industries{display:grid;gap:14px}
+.industries button{width:89vw;font-size:30px;gap:16px}
+.industries svg{margin-left:auto}
+.plans{padding-block:64px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.studio *{transition:none!important}}

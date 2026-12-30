@@ -12,6 +12,7 @@ const fieldClass =
 export function Contact() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [notified,setNotified]=useState(false)
   const [reference, setReference] = useState("");
   const submissionId = useRef<string | null>(null);
   const sendInquiry = useServerFn(submitInquiry);
@@ -31,6 +32,7 @@ export function Contact() {
     setSending(true);
     try {
       const result = await sendInquiry({ data: parsed.data });
+      setNotified(result.notified);
       setReference(result.reference);
       form.reset();
     } catch {
@@ -51,7 +53,7 @@ export function Contact() {
       <div className="relative mx-auto grid max-w-[110rem] gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
         <div>
           <Reveal>
-            <SectionLabel>Start your project</SectionLabel>
+            <SectionLabel>Request a consultation</SectionLabel>
           </Reveal>
           <Reveal delay={80}>
             <h2 className="mt-6 font-display text-[clamp(2.3rem,7vw,6rem)] leading-[0.9] text-ivory">
@@ -66,7 +68,7 @@ export function Contact() {
             </p>
           </Reveal>
           <Reveal delay={200}>
-            <a href="mailto:Sundayandink@gmail.com" className="rule-draw mt-8 inline-block text-sm text-gold">
+            <a href="mailto:sundayandink@gmail.com" className="rule-draw mt-8 inline-block text-sm text-gold">
               Not sure where to start? Email Amanda directly.
             </a>
           </Reveal>
@@ -79,7 +81,7 @@ export function Contact() {
               <div role="status" className="paper-grain bg-paper p-8 text-ink md:p-12">
                 <p className="text-xs uppercase text-ink-soft">Sunday &amp; Ink — brief received</p>
                 <h3 className="mt-6 font-display text-4xl leading-tight">Your project starts here.</h3>
-                <p className="mt-6 text-sm leading-relaxed text-ink-soft">Your inquiry has been securely saved. Amanda can now review your brief and respond to the email address you provided.</p>
+                <p className="mt-6 text-sm leading-relaxed text-ink-soft">Your consultation request is saved. {notified ? "We’ll reply by email." : <a className="underline" href="mailto:sundayandink@gmail.com">Email notification unavailable. Contact Amanda directly with your reference.</a>}</p>
                 <p className="mt-6 border-t border-paper-line pt-4 text-xs text-ink-soft">Reference {reference}</p>
                 <Button variant="signature" size="signature" className="signature-ink mt-8 w-full" onClick={() => { setReference(""); submissionId.current = null; }}>
                   <span className="signature-label">Send another inquiry</span>
@@ -181,7 +183,7 @@ export function Contact() {
                 className="signature-ink w-full"
               >
                 <span aria-hidden className="signature-amp">&amp;</span>
-                <span className="signature-label">{sending ? "Sending your brief…" : "Send my project brief"}</span>
+                <span className="signature-label">{sending ? "Sending your brief…" : "Request a consultation"}</span>
                 <span className="signature-direction" aria-hidden><ArrowUpRight /></span>
               </Button>
               <p className="text-xs text-ink-soft">Sent directly and securely. No commitment.</p>

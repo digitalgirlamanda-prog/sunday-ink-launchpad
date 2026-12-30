@@ -26,10 +26,10 @@ type Project = {
 };
 
 const PROJECTS: Project[] = [
-  { index: "01", name: "Knoll House", place: "Soldotna, Alaska", kind: "Vacation rental / destination brand", problem: "A striking modern home that read like every other listing.", change: "An editorial destination brand with a booking path that never disappears.", url: "https://knoll-house-atlas.lovable.app", world: "knoll", images: [knollDesktop, knollMid, knollMobile] },
-  { index: "02", name: "Tiki Waikiki", place: "Honolulu, Hawaii", kind: "Extended stay / identity & voice", problem: "One condo among thousands of Waikiki search results.", change: "A playful identity with real voice — color and rhythm doing the work stock photography can’t.", url: "https://tiki-waikiki-dream.lovable.app", world: "tiki", images: [tikiDesktop, tikiMid, tikiMobile] },
+  { index: "01", name: "Knoll House", place: "Soldotna, Alaska", kind: "Vacation rental / destination brand", problem: "A striking modern home that read like every other listing.", change: "An editorial destination brand with a booking path that never disappears.", url: "", world: "knoll", images: [knollDesktop, knollMid, knollMobile] },
+  { index: "02", name: "Tiki Waikiki", place: "Honolulu, Hawaii", kind: "Extended stay / identity & voice", problem: "One condo among thousands of Waikiki search results.", change: "A playful identity with real voice — color and rhythm doing the work stock photography can’t.", url: "", world: "tiki", images: [tikiDesktop, tikiMid, tikiMobile] },
   { index: "03", name: "Harry’s Lake House", place: "Poconos, Pennsylvania", kind: "Direct booking / live availability", problem: "A beloved lake house, invisible outside the marketplaces.", change: "A warm woodland brand and reservation flow the owners control end to end.", url: "https://poconolakeescape.com", world: "harrys", images: [harrysDesktop, harrysMid, harrysMobile] },
-  { index: "04", name: "Noah’s House", place: "Miami, Florida", kind: "Luxury villa / repositioning", problem: "A villa priced like an experience, presented like a room.", change: "A cinematic, light-drenched world that repositions the stay as the trip itself.", url: "https://ethereal-web.lovable.app", world: "noahs", images: [noahsDesktop, noahsMid, noahsMobile] },
+  { index: "04", name: "Noah’s House", place: "Miami, Florida", kind: "Luxury villa / repositioning", problem: "A villa priced like an experience, presented like a room.", change: "A cinematic, light-drenched world that repositions the stay as the trip itself.", url: "", world: "noahs", images: [noahsDesktop, noahsMid, noahsMobile] },
 ];
 
 function ProjectScene({ project, children }: { project: Project; children?: ReactNode }) {
@@ -68,7 +68,7 @@ function ProjectScene({ project, children }: { project: Project; children?: Reac
           <div className="project-details max-w-xl lg:justify-self-end">
             <p className="text-sm leading-relaxed"><span className="mr-2 text-[0.56rem] uppercase tracking-[0.25em] opacity-55">Before</span>{project.problem}</p>
             <p className="mt-3 text-sm leading-relaxed"><span className="mr-2 text-[0.56rem] uppercase tracking-[0.25em] opacity-55">After</span>{project.change}</p>
-            <div className="mt-5"><MagneticLink href={project.url} target="_blank" variant={project.world === "noahs" ? "ink" : "ghost"}>Enter this world</MagneticLink></div>
+            <div className="mt-5"><MagneticLink href={project.url || project.images[0]} target="_blank" variant={project.world === "noahs" ? "ink" : "ghost"}>{project.url ? "Enter this world" : "View full design"}</MagneticLink></div>
           </div>
         </div>
       </div>
@@ -81,7 +81,7 @@ export function Work() {
     <section id="work" className="relative bg-ink">
       <div className="surface-grain flex min-h-[75svh] items-end overflow-hidden px-5 pb-16 pt-28 md:px-10 md:pb-24">
         <div className="mx-auto w-full max-w-[110rem]">
-          <SectionLabel>Selected work / four worlds</SectionLabel>
+          <SectionLabel>Design concepts / four worlds</SectionLabel>
           <h2 className="mt-7 max-w-6xl font-display text-[clamp(2.5rem,8vw,8rem)] leading-[0.86] text-ivory">ONE STUDIO.<br /><span className="italic text-dust">NO HOUSE STYLE.</span></h2>
           <p className="mt-7 max-w-xl text-sm leading-relaxed text-dust md:text-base">Every project interrupts our world and becomes its own. Keep scrolling.</p>
         </div>
